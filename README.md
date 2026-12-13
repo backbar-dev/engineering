@@ -28,11 +28,13 @@ This handbook works on its own. Install [Induction](https://github.com/backbar-d
 
 ## Shared loop
 
-1. Use the existing issue, project item or brief. Name one owner, the starting version, the user action and what would prove it works. Check for overlapping work.
-2. Reproduce the problem, change the smallest responsible component and test the affected behaviour. Retain required checks. Reuse independent evidence that still covers this version and scope.
-3. Follow the change to the consumer. Record the furthest verified step in the existing item, with a version and evidence link. A merged fix can still be waiting for release, installation or verification.
-4. Pull the next eligible task immediately. For a handoff, send it once and confirm a first task-specific action. If blocked, name the missing input, who can observe it and the restart event. Continue independent work.
-5. Apply the [shared lessons](lessons.md) when another project can benefit. Update the owning test, default, recipe or guide there. Link it from the original item. No extra review meeting or parallel ticket list is needed.
+1. Name one owner, the user action and what would prove it works. Check for overlapping work.
+2. Reproduce the problem, fix it at the source and run the affected checks. Once required pre-push checks pass, push your own eligible development branch and open a draft PR. Keep private work private.
+3. Request required independent review on the change. Reuse valid evidence for unchanged inputs. Take other ready work while waiting. If blocked, name the missing input, who can observe it and when to resume.
+4. Keep ownership through verified use. Record the version, result and evidence link on the existing GitHub item or PR. Skip duplicate progress logs and handoff packets. Keep required signing, release and rollback controls.
+5. Apply [shared lessons](lessons.md) in the owning component and check one real consumer.
+
+Investigate waits beyond five minutes from working code to remote branch, ten from green PR to merge, ten from merge to publication and fifteen from publication to verified demo use. A missed target never authorises a bypass.
 
 ## Contributing a lesson
 
