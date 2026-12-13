@@ -28,13 +28,17 @@ This handbook works on its own. Install [Induction](https://github.com/backbar-d
 
 ## Shared loop
 
-1. Name one owner, the user action and what would prove it works. Check for overlapping work.
-2. Reproduce the problem, fix it at the source and run the affected checks. Once required pre-push checks pass, push your own eligible development branch and open a draft PR. Keep private work private.
-3. Request required independent review on the change. Reuse valid evidence for unchanged inputs. Take other ready work while waiting. If blocked, name the missing input, who can observe it and when to resume.
-4. Keep ownership through verified use. Record the version, result and evidence link on the existing GitHub item or PR. Skip duplicate progress logs and handoff packets. Keep required signing, release and rollback controls.
-5. Apply [shared lessons](lessons.md) in the owning component and check one real consumer.
+1. Pick the user action, its owner and an observable result. Check the existing issue or PR for another owner. Reproduce the problem before extending the system.
+2. Apply the [Backbar charter](https://github.com/uppertoe/vps-base-template/blob/main/docs/charter.md). Start by removing the decision or using an existing feature. Prefer a correct default over a check, and a check over another instruction. Keep the fix in the component that can prevent recurrence.
+3. Push an eligible development branch after required checks. Open the PR ready when it can land. Use a draft for unfinished work. For routine changes use the host’s configured automatic merge. Confirm that the repository actually supports it. If the path is missing, identify that gap once. Never merge by hand to make the queue move.
+4. Keep one owner through verified use. Pick up other ready work while waiting. Reuse evidence for unchanged inputs and scope. Record the result on the existing item. A merge, publication, installation and a working user action are different observations.
+5. Check a shared improvement in one real consumer. Keep [lessons](lessons.md) close to the affected command or default. Remove work that fails to improve the outcome.
 
-Investigate waits beyond five minutes from working code to remote branch, ten from green PR to merge, ten from merge to publication and fifteen from publication to verified demo use. A missed target never authorises a bypass.
+### When a decision is needed
+
+Apply the highest applicable [decision tier](https://github.com/uppertoe/vps-base-template/blob/main/docs/charter.md#decision-tiers) and current explicit owner decisions. Ordinary implementation is the agent’s call. Apply independent review to the changes that require it, such as shared APIs, recovery and compatibility. Escalate genuine owner choices such as new trust, new services and irreversible changes. Keep production, authority, privacy, release and wording controls. Cite the rule or observed refusal that blocks progress. Label assumptions as assumptions.
+
+For example, a green change waiting for a merger calls for checking whether the host can merge that revision. A queue or a new approval step will not supply missing permission. Before adding machinery, compare existing capabilities, ongoing cost and a way back. Use the charter’s six questions only for substantial design changes.
 
 ## Contributing a lesson
 
