@@ -28,11 +28,17 @@ This handbook works on its own. Install [Induction](https://github.com/backbar-d
 
 ## Shared loop
 
-1. Use the existing issue, project item or brief. Name one owner, the starting version, the user action and what would prove it works. Check for overlapping work.
-2. Reproduce the problem, change the smallest responsible component and test the affected behaviour. Retain required checks. Reuse independent evidence that still covers this version and scope.
-3. Follow the change to the consumer. Record the furthest verified step in the existing item, with a version and evidence link. A merged fix can still be waiting for release, installation or verification.
-4. Pull the next eligible task immediately. For a handoff, send it once and confirm a first task-specific action. If blocked, name the missing input, who can observe it and the restart event. Continue independent work.
-5. Apply the [shared lessons](lessons.md) when another project can benefit. Update the owning test, default, recipe or guide there. Link it from the original item. No extra review meeting or parallel ticket list is needed.
+1. Pick the user action, its owner and an observable result. Check the existing issue or PR for another owner. Reproduce the problem before extending the system.
+2. Apply the [Backbar charter](https://github.com/backbar-dev/machine/blob/main/docs/charter.md). Start by removing the decision or using an existing feature. Prefer a correct default over a check, and a check over another instruction. Keep the fix in the component that can prevent recurrence.
+3. Push the eligible branch after required local checks. For a routine change, open a ready pull request and immediately run `gh pr merge <number> --auto --squash` with the returned number. Skip routine review. Keep unfinished work in draft. If a required check or permission blocks delivery, record the dependency once and continue independent work. Preserve explicit holds.
+4. Verify the merge and follow the change to its user. Record the furthest verified step on the existing item. Reuse evidence while its inputs and scope still match.
+5. Check a shared improvement in one real consumer. Keep [lessons](lessons.md) close to the affected command or default. Remove work that fails to improve the outcome.
+
+### When a decision is needed
+
+Apply the highest applicable [decision tier](https://github.com/backbar-dev/machine/blob/main/docs/charter.md#decision-tiers) and current explicit owner decisions. Ordinary implementation is the agent’s call. Apply independent review to the changes that require it, such as shared APIs, recovery and compatibility. Escalate genuine owner choices such as new trust, new services and irreversible changes. Keep production, authority, privacy, release and wording controls. Cite the rule or observed refusal that blocks progress. Label assumptions as assumptions.
+
+For example, a green change waiting for a merger calls for checking whether the host can merge that revision. A queue or a new approval step will not supply missing permission. Before adding machinery, compare existing capabilities, ongoing cost and a way back. Use the charter’s six questions only for substantial design changes.
 
 ## Contributing a lesson
 
