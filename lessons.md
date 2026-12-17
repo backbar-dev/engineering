@@ -10,6 +10,8 @@ Leave unverified steps open. A new template default reaches fresh checkouts firs
 
 ## Label in Gas and Block
 
+For an app that lists and edits records, start with [the working example](https://github.com/backbar-dev/label/tree/main/examples/records). Select a layout for the evidence a person needs. For example, compare a print with its caption or a reading with its reference value. If the host supplies the page and data, start with fields.html. With the app’s pinned HTMX and Alpine CSP files available, run `make check-examples` in Label. Check that opening a record and returning leaves the list in place.
+
 Suppose a shared pack makes a button label wrap at 320 pixels. Reproduce with the same fictional pack version, text and viewport. Test zoom, keyboard focus and readable contrast. If the pack breaks both consumers, fix the shared asset in Label. If only one layout clips the text, follow that consumer’s rendering path before changing the contract.
 
 * In Gas check the pack pin, run `make pack` and `make generate` where supported, then inspect the rendered control and run the app checks.
