@@ -1,8 +1,7 @@
 name: CI
 
 # The engineering loop: every pull request runs "checks", which main
-# requires, and merges itself when they pass. This repository is prose, so
-# the check is that every relative link in its Markdown resolves.
+# requires, and merges itself when they pass.
 
 on:
   push:
@@ -20,6 +19,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Read failed steps from a simulated GitHub CLI
+        run: python3 -BI scripts/test_ci_log.py
       - name: Every relative link in the Markdown resolves
         shell: python3 {0}
         run: |
