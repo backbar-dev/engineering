@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Read a run's failed steps without sending terminal commands from the log."""
+
+import argparse
+import os
+import re
+import signal
+import subprocess
+import sys
+
+
+def plain(chunks):
+    # A control sequence can cross a read boundary. In a control string
+    # (e.g. a hyperlink or clipboard command) also discard the payload.
+    state = "text"
+    for chunk in chunks:
+        output = []
+        for char in chunk:
+            # Some tools still write 8-bit C1 controls in otherwise UTF-8 logs.
+            if "\udc80" <= char <= "\udc9f":
+                char = chr(ord(char) - 0xdc00)
+            if state in ("string", "end"):
+                if char in "\a\x9c" or (state == "end" and char == "\\"):
+                    state = "text"
+                else:
+                    state = "end" if char == "\x1b" else "string"
+            elif char == "\x1b":
+                state = "escape"
+            elif char in "\x90\x98\x9d\x9e\x9f" or (state == "escape" and char in "PX]^_"):
+                state = "string"
+            elif char == "\x9b" or (state == "escape" and char == "["):
+                state = "csi"
+            elif char == "\n":
+                output.append(char)
+                state = "text"
+            elif state == "csi":
+                if "@" <= char <= "~":
+                    state = "text"
+            elif state in ("escape", "intermediate"):
+                state = "intermediate" if " " <= char <= "/" else "text"
+            elif char == "\t":
+                output.append("  ")
+            elif char.isprintable():
+                output.append(char)
+        yield "".join(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("run", nargs="?", metavar="RUN_ID")
+    target.add_argument("--job", metavar="JOB_ID")
+    parser.add_argument("-R", "--repo", metavar="OWNER/REPO")
+    if any(not arg.isprintable() for arg in sys.argv[1:]):
+        parser.error("invalid control character in argument")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[1-9][0-9]*", args.job or args.run or ""):
+        parser.error("expected a numeric run or job ID")
+
+    cmd = ["gh", "run", "view", "--log-failed"]
+    if args.repo is not None:
+        if (not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]*/[a-zA-Z0-9._-]+", args.repo)
+                or args.repo.split("/")[1] in (".", "..")):
+            parser.error("expected OWNER/REPO")
+        cmd.extend(["--repo", args.repo])
+    cmd.extend(["--job", args.job] if args.job else [args.run])
+    env = dict(os.environ, GH_PROMPT_DISABLED="1", GH_PAGER="cat", NO_COLOR="1")
+    # Do not pass through diagnostics, which can include log content too.
+    try:
+        with subprocess.Popen(cmd, env=env, stdin=subprocess.DEVNULL,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              encoding="utf-8", errors="surrogateescape") as gh:
+            for chunk in plain(iter(lambda: gh.stdout.read(65536), "")):
+                sys.stdout.buffer.write(chunk.encode("utf-8"))
+            code = gh.wait()
+    except FileNotFoundError:
+        sys.exit("ci-log requires gh")
+    if code:
+        print("ci-log could not read failed steps (gh exit %d)" % code, file=sys.stderr)
+        return code if code > 0 else 1
+    return 0
+
+
+if __name__ == "__main__":
+    if hasattr(signal, "SIGPIPE"):
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    sys.exit(main())
